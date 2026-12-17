@@ -401,13 +401,14 @@ ul {
 }
 
 .btn--primary {
-  color: var(--forest-deep);
-  background: var(--lime);
-  box-shadow: 0 10px 26px -12px rgba(125, 233, 255, 0.65);
+  color: #05060f;
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 10px 26px -14px rgba(255, 255, 255, 0.55);
 }
 
 .btn--primary:hover {
-  background: #a8f1ff;
+  background: #ffffff;
 }
 
 .btn--ghost {
@@ -1081,20 +1082,12 @@ ul {
   color: var(--ink);
 }
 
-.segmented button.is-active {
-  color: #05060f;
-  background: var(--lime);
-  box-shadow: 0 6px 14px -8px rgba(125, 233, 255, 0.7);
-}
-
-.segmented button.is-active.segmented--income {
-  color: #04140f;
-  background: var(--income);
-}
-
+.segmented button.is-active,
+.segmented button.is-active.segmented--income,
 .segmented button.is-active.segmented--expense {
-  color: #1a0710;
-  background: var(--expense);
+  color: #05060f;
+  background: #ffffff;
+  box-shadow: 0 6px 14px -8px rgba(255, 255, 255, 0.55);
 }
 
 .segmented--small button {
