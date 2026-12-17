@@ -74,11 +74,12 @@ describe('createTransaction', () => {
 })
 
 describe('loadState / saveState', () => {
-  it('первый запуск возвращает демо-набор', () => {
+  it('первый запуск возвращает пустой журнал с нулевым балансом', () => {
     const storage = new MemoryStorage()
     const state = loadState(storage, NOW)
-    expect(state.isDemo).toBe(true)
-    expect(state.transactions.length).toBeGreaterThan(0)
+    expect(state).toEqual(createEmptyState())
+    expect(state.isDemo).toBe(false)
+    expect(state.transactions).toHaveLength(0)
   })
 
   it('сохраняет и читает пользовательские данные', () => {
@@ -97,14 +98,14 @@ describe('loadState / saveState', () => {
     expect(loadState(storage, NOW)).toEqual(state)
   })
 
-  it('возвращает демо при повреждённом JSON или неверной схеме', () => {
+  it('возвращает пустой журнал при повреждённом JSON или неверной схеме', () => {
     const broken = new MemoryStorage()
     broken.setItem(STORAGE_KEY, '{oops')
-    expect(loadState(broken, NOW).isDemo).toBe(true)
+    expect(loadState(broken, NOW)).toEqual(createEmptyState())
 
     const wrongVersion = new MemoryStorage()
     wrongVersion.setItem(STORAGE_KEY, JSON.stringify({ version: 99, isDemo: false, transactions: [] }))
-    expect(loadState(wrongVersion, NOW).isDemo).toBe(true)
+    expect(loadState(wrongVersion, NOW)).toEqual(createEmptyState())
 
     const badTransaction = new MemoryStorage()
     badTransaction.setItem(
@@ -115,7 +116,7 @@ describe('loadState / saveState', () => {
         transactions: [{ type: 'expense', amount: -5, categoryId: 'cafe', date: '2026-12-01', note: '', createdAt: 1 }],
       }),
     )
-    expect(loadState(badTransaction, NOW).isDemo).toBe(true)
+    expect(loadState(badTransaction, NOW)).toEqual(createEmptyState())
   })
 
   it('не падает, если хранилище бросает исключения', () => {
@@ -131,7 +132,7 @@ describe('loadState / saveState', () => {
       },
     }
     const state = loadState(throwing, NOW)
-    expect(state.isDemo).toBe(true)
+    expect(state).toEqual(createEmptyState())
     expect(() => saveState(state, throwing)).not.toThrow()
     expect(() => clearState(throwing)).not.toThrow()
   })
@@ -149,7 +150,7 @@ describe('loadState / saveState', () => {
   })
 
   it('работает без хранилища (SSR/приватный режим)', () => {
-    expect(loadState(null, NOW).isDemo).toBe(true)
+    expect(loadState(null, NOW)).toEqual(createEmptyState())
     expect(createEmptyState()).toEqual({ version: 1, isDemo: false, transactions: [] })
     expect(() => saveState(createEmptyState(), null)).not.toThrow()
     expect(() => clearState(null)).not.toThrow()

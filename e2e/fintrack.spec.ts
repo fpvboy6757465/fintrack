@@ -24,6 +24,9 @@ test.describe('FinTrack', () => {
     await page.goto('/')
     await expect(page).toHaveTitle(/FinTrack/)
     await expect(page.getByRole('heading', { name: 'Финансы под контролем' })).toBeVisible()
+    await expect(page.getByText('Журнал пуст · баланс 0 ₽')).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Итоги месяца' })).toContainText('0 ₽')
+    await page.getByRole('button', { name: 'Показать демо' }).click()
     await expect(page.getByText(/Демо-режим/)).toBeVisible()
     await expect(page.getByRole('region', { name: 'Итоги месяца' })).toContainText('46,8%')
     await expect(page.getByRole('img', { name: /Динамика доходов и расходов/ })).toBeVisible()
@@ -38,6 +41,7 @@ test.describe('FinTrack', () => {
 
   test('добавляет операции, валидирует форму и сохраняет данные после перезагрузки', async ({ page }) => {
     await page.goto('/')
+    await page.getByRole('button', { name: 'Показать демо' }).click()
     await page.getByRole('button', { name: 'Добавить операцию' }).click()
     const dialog = page.getByRole('dialog', { name: 'Добавить операцию' })
     await dialog.getByRole('button', { name: 'Сохранить операцию' }).click()
@@ -74,7 +78,6 @@ test.describe('FinTrack', () => {
   test('начинает с нуля, ищет и удаляет операции в журнале', async ({ page }) => {
     page.on('dialog', (dialog) => dialog.accept())
     await page.goto('/')
-    await page.getByRole('button', { name: 'Начать с нуля' }).click()
     await expect(page.getByText(/Демо-режим/)).toBeHidden()
     await expect(page.getByText('Операций пока нет.')).toBeVisible()
 

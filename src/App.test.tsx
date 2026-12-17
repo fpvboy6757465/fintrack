@@ -20,14 +20,22 @@ function stored(): FinanceState {
 }
 
 describe('FinTrack App', () => {
-  it('показывает демо-дашборд с итогами текущего месяца', () => {
+  it('стартует с нуля, а демо-дашборд открывает по кнопке', async () => {
+    const user = userEvent.setup()
     render(<App />)
     expect(screen.getByText('Финансы под контролем')).toBeInTheDocument()
-    expect(screen.getByText(/Демо-режим/)).toBeInTheDocument()
+    expect(screen.queryByText(/Демо-режим/)).not.toBeInTheDocument()
+    expect(screen.getByText('Журнал пуст · баланс 0 ₽')).toBeInTheDocument()
+    expect(screen.getByText('Операций пока нет.')).toBeInTheDocument()
     expect(
       within(screen.getByRole('group', { name: 'Выбор месяца' })).getByText('Декабрь 2026'),
     ).toBeInTheDocument()
-    const stats = screen.getByRole('region', { name: 'Итоги месяца' })
+    let stats = screen.getByRole('region', { name: 'Итоги месяца' })
+    expect(within(stats).getAllByText(/0\s?₽/).length).toBeGreaterThan(0)
+
+    await user.click(screen.getByRole('button', { name: 'Показать демо' }))
+    expect(screen.getByText(/Демо-режим/)).toBeInTheDocument()
+    stats = screen.getByRole('region', { name: 'Итоги месяца' })
     expect(within(stats).getByText(/86[\s\u00A0\u202F]550/)).toBeInTheDocument()
     expect(within(stats).getByText(/185[\s\u00A0\u202F]000/)).toBeInTheDocument()
     expect(within(stats).getByText('46,8%')).toBeInTheDocument()
@@ -40,6 +48,7 @@ describe('FinTrack App', () => {
   it('добавляет расход и доход через форму с валидацией и сохраняет в localStorage', async () => {
     const user = userEvent.setup()
     render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Показать демо' }))
 
     await user.click(screen.getByRole('button', { name: 'Добавить операцию' }))
     const dialog = screen.getByRole('dialog', { name: 'Добавить операцию' })
@@ -101,6 +110,7 @@ describe('FinTrack App', () => {
     const user = userEvent.setup()
     const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false)
     render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Показать демо' }))
 
     await user.click(screen.getByRole('button', { name: 'Начать с нуля' }))
     expect(confirmSpy).toHaveBeenCalledTimes(1)
@@ -117,9 +127,7 @@ describe('FinTrack App', () => {
 
   it('показывает все операции, ищет по комментарию и удаляет запись', async () => {
     const user = userEvent.setup()
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Начать с нуля' }))
 
     await user.click(screen.getByRole('button', { name: 'Добавить операцию' }))
     const dialog = screen.getByRole('dialog', { name: 'Добавить операцию' })
@@ -167,9 +175,7 @@ describe('FinTrack App', () => {
 
   it('сохраняет операции между перезапусками приложения', async () => {
     const user = userEvent.setup()
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
     const first = render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Начать с нуля' }))
     await user.click(screen.getByRole('button', { name: 'Добавить операцию' }))
     const dialog = screen.getByRole('dialog', { name: 'Добавить операцию' })
     await user.type(within(dialog).getByLabelText('Сумма, ₽'), '2500')

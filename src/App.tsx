@@ -187,6 +187,23 @@ export default function App() {
           </div>
         )}
 
+        {!state.isDemo && state.transactions.length === 0 && (
+          <div className="demo-banner demo-banner--empty">
+            <span className="demo-banner__icon" aria-hidden="true">
+              <IconWallet />
+            </span>
+            <div className="demo-banner__text">
+              <strong>Журнал пуст · баланс 0 ₽</strong>
+              <span>Добавьте первый доход или расход — или посмотрите, как выглядят графики на демо-данных за 6 месяцев.</span>
+            </div>
+            <div className="demo-banner__actions">
+              <button type="button" className="btn btn--small btn--ghost" onClick={loadDemo}>
+                Показать демо
+              </button>
+            </div>
+          </div>
+        )}
+
         {state.isDemo && (
           <div className="demo-banner">
             <span className="demo-banner__icon" aria-hidden="true">

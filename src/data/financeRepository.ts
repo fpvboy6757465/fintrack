@@ -247,19 +247,20 @@ function parseState(raw: string): FinanceState | null {
 
 /**
  * Offline-first: данные всегда читаются из локального хранилища.
- * При первом запуске (или повреждённых данных) возвращаются демо-операции.
+ * При первом запуске (или повреждённых данных) возвращается пустой журнал:
+ * баланс 0 ₽, демо включается только явной кнопкой.
  */
 export function loadState(
   storage: KeyValueStorage | null = getBrowserStorage(),
-  now: Date = new Date(),
+  _now: Date = new Date(),
 ): FinanceState {
-  if (!storage) return seedDemo(now)
+  if (!storage) return createEmptyState()
   try {
     const raw = storage.getItem(STORAGE_KEY)
-    if (!raw) return seedDemo(now)
-    return parseState(raw) ?? seedDemo(now)
+    if (!raw) return createEmptyState()
+    return parseState(raw) ?? createEmptyState()
   } catch {
-    return seedDemo(now)
+    return createEmptyState()
   }
 }
 
