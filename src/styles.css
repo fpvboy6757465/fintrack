@@ -1,21 +1,21 @@
 :root {
-  --bg: #05060f;
-  --surface: #0b1024;
-  --surface-2: #111634;
-  --ink: #eef2ff;
-  --ink-soft: #c5cdeb;
-  --muted: #9aa4c7;
-  --line: rgba(160, 175, 255, 0.14);
-  --forest: #121838;
-  --forest-deep: #070a18;
-  --forest-soft: #7de9ff;
-  --lime: #7de9ff;
-  --lime-strong: #9b8cff;
-  --coral: #ff7a9c;
-  --coral-soft: rgba(255, 122, 156, 0.14);
-  --amber: #ffd27d;
-  --income: #6fe3b6;
-  --expense: #ff8aac;
+  --bg: #16181c;
+  --surface: #1e2127;
+  --surface-2: #262a31;
+  --ink: #edeff3;
+  --ink-soft: #c9ccd1;
+  --muted: #8e96a3;
+  --line: rgba(237, 239, 243, 0.14);
+  --forest: #1e2127;
+  --forest-deep: #121417;
+  --forest-soft: #ff7a45;
+  --lime: #ff7a45;
+  --lime-strong: #ffb27a;
+  --coral: #ffab8a;
+  --coral-soft: rgba(255, 147, 90, 0.14);
+  --amber: #ffc46b;
+  --income: #8fd6ab;
+  --expense: #ffab8a;
   --radius-xl: 28px;
   --radius-lg: 22px;
   --radius-md: 16px;
@@ -42,9 +42,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 86% -8%, rgba(125, 233, 255, 0.14), transparent 32rem),
-    radial-gradient(circle at 8% 105%, rgba(155, 140, 255, 0.14), transparent 30rem),
-    radial-gradient(circle at 50% 50%, rgba(5, 6, 15, 0) 40%, #05060f 100%),
+    radial-gradient(circle at 86% -8%, rgba(255, 122, 69, 0.14), transparent 32rem),
+    radial-gradient(circle at 8% 105%, rgba(255, 178, 122, 0.14), transparent 30rem),
+    radial-gradient(circle at 50% 50%, rgba(22, 24, 28, 0) 40%, #16181c 100%),
     var(--bg);
 }
 
@@ -61,7 +61,7 @@ button {
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
-  outline: 3px solid rgba(125, 233, 255, 0.55);
+  outline: 3px solid rgba(255, 122, 69, 0.55);
   outline-offset: 2px;
 }
 
@@ -114,9 +114,9 @@ ul {
   padding: 28px 22px 22px;
   color: var(--ink);
   background:
-    radial-gradient(circle at 20% 0%, rgba(125, 233, 255, 0.12), transparent 18rem),
-    radial-gradient(circle at 80% 100%, rgba(155, 140, 255, 0.12), transparent 16rem),
-    linear-gradient(180deg, #0d1226 0%, var(--forest-deep) 100%);
+    radial-gradient(circle at 20% 0%, rgba(255, 122, 69, 0.12), transparent 18rem),
+    radial-gradient(circle at 80% 100%, rgba(255, 178, 122, 0.12), transparent 16rem),
+    linear-gradient(180deg, #1a1c21 0%, var(--forest-deep) 100%);
   border-radius: 0 32px 32px 0;
   overflow-y: auto;
 }
@@ -181,7 +181,7 @@ ul {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(237, 244, 232, 0.58);
+  color: rgba(237, 239, 243, 0.58);
 }
 
 .sidebar__nav {
@@ -198,7 +198,7 @@ ul {
   padding: 12px 14px;
   font-size: 0.93rem;
   font-weight: 700;
-  color: rgba(237, 244, 232, 0.72);
+  color: rgba(237, 239, 243, 0.72);
   background: transparent;
   border: 0;
   border-radius: 14px;
@@ -217,7 +217,7 @@ ul {
 .nav-item.is-active {
   color: var(--forest-deep);
   background: var(--lime);
-  box-shadow: 0 10px 22px -14px rgba(125, 233, 255, 0.8);
+  box-shadow: 0 10px 22px -14px rgba(255, 122, 69, 0.8);
 }
 
 .nav-item em {
@@ -228,7 +228,7 @@ ul {
   font-style: normal;
   font-weight: 800;
   text-align: center;
-  color: rgba(237, 244, 232, 0.82);
+  color: rgba(237, 239, 243, 0.82);
   background: rgba(255, 255, 255, 0.12);
   border-radius: 999px;
 }
@@ -267,7 +267,7 @@ ul {
 .sidebar__note p {
   font-size: 0.78rem;
   line-height: 1.55;
-  color: rgba(237, 244, 232, 0.64);
+  color: rgba(237, 239, 243, 0.64);
 }
 
 .net-status {
@@ -277,7 +277,7 @@ ul {
   padding: 0 6px;
   font-size: 0.72rem;
   font-weight: 600;
-  color: rgba(237, 244, 232, 0.56);
+  color: rgba(237, 239, 243, 0.56);
 }
 
 .net-status__dot {
@@ -285,15 +285,15 @@ ul {
   height: 7px;
   background: var(--lime);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(125, 233, 255, 0.16);
+  box-shadow: 0 0 0 4px rgba(255, 122, 69, 0.16);
 }
 
 .net-status.is-offline {
-  color: #ffd7a3;
+  color: #ffd3bd;
 }
 
 .net-status.is-offline .net-status__dot {
-  background: #ffb057;
+  background: #ff9d5c;
   box-shadow: 0 0 0 4px rgba(255, 176, 87, 0.18);
 }
 
@@ -401,7 +401,7 @@ ul {
 }
 
 .btn--primary {
-  color: #05060f;
+  color: #16181c;
   background: #ffffff;
   border-color: #ffffff;
   box-shadow: 0 10px 26px -14px rgba(255, 255, 255, 0.55);
@@ -428,7 +428,7 @@ ul {
 }
 
 .btn--dark:hover {
-  background: rgba(125, 233, 255, 0.1);
+  background: rgba(255, 122, 69, 0.1);
 }
 
 .btn--small {
@@ -448,16 +448,16 @@ ul {
 }
 
 .offline-banner {
-  color: #ffe2ad;
+  color: #ffe4c2;
   font-size: 0.86rem;
   font-weight: 650;
-  background: rgba(255, 210, 125, 0.12);
-  border: 1px solid rgba(255, 210, 125, 0.3);
+  background: rgba(255, 196, 107, 0.12);
+  border: 1px solid rgba(255, 196, 107, 0.3);
 }
 
 .demo-banner {
-  background: linear-gradient(110deg, rgba(125, 233, 255, 0.12) 0%, rgba(155, 140, 255, 0.08) 55%, var(--surface) 100%);
-  border: 1px solid rgba(125, 233, 255, 0.24);
+  background: linear-gradient(110deg, rgba(255, 122, 69, 0.12) 0%, rgba(255, 178, 122, 0.08) 55%, var(--surface) 100%);
+  border: 1px solid rgba(255, 122, 69, 0.24);
 }
 
 .demo-banner__icon {
@@ -520,9 +520,9 @@ ul {
 .stat-card--featured {
   color: var(--ink);
   background:
-    radial-gradient(circle at 100% 0%, rgba(125, 233, 255, 0.22), transparent 11rem),
-    radial-gradient(circle at 0% 100%, rgba(155, 140, 255, 0.16), transparent 12rem),
-    #0d1226;
+    radial-gradient(circle at 100% 0%, rgba(255, 122, 69, 0.22), transparent 11rem),
+    radial-gradient(circle at 0% 100%, rgba(255, 178, 122, 0.16), transparent 12rem),
+    #1a1c21;
   border-color: var(--forest);
 }
 
@@ -541,7 +541,7 @@ ul {
 }
 
 .stat-card--featured .stat-card__label {
-  color: rgba(238, 242, 255, 0.72);
+  color: rgba(237, 239, 243, 0.72);
 }
 
 .stat-card__icon {
@@ -562,7 +562,7 @@ ul {
 
 .stat-card--income .stat-card__icon {
   color: var(--income);
-  background: rgba(111, 227, 182, 0.14);
+  background: rgba(143, 214, 171, 0.14);
 }
 
 .stat-card--expense .stat-card__icon {
@@ -571,8 +571,8 @@ ul {
 }
 
 .stat-card--savings .stat-card__icon {
-  color: #c7bdff;
-  background: rgba(155, 140, 255, 0.16);
+  color: #ffc9a6;
+  background: rgba(255, 178, 122, 0.16);
 }
 
 .stat-card__value {
@@ -593,7 +593,7 @@ ul {
 }
 
 .stat-card--featured .stat-card__hint {
-  color: rgba(238, 242, 255, 0.68);
+  color: rgba(237, 239, 243, 0.68);
 }
 
 /* ---------- Grid & panels ---------- */
@@ -659,8 +659,8 @@ ul {
   padding: 6px 10px;
   font-size: 0.7rem;
   font-weight: 800;
-  color: #bdf3ff;
-  background: rgba(125, 233, 255, 0.12);
+  color: #ffd3bd;
+  background: rgba(255, 122, 69, 0.12);
   border-radius: 999px;
 }
 
@@ -802,11 +802,11 @@ ul {
 }
 
 .cashflow__bar--income {
-  background: linear-gradient(180deg, #8ff0d0 0%, #2f9f86 100%);
+  background: linear-gradient(180deg, #ffb27a 0%, #ff7a45 100%);
 }
 
 .cashflow__bar--expense {
-  background: linear-gradient(180deg, #ffb0c6 0%, #d75b86 100%);
+  background: linear-gradient(180deg, #d9dde2 0%, #8e96a3 100%);
 }
 
 .cashflow__label {
@@ -966,12 +966,12 @@ ul {
 
 .insight--positive .insight__dot {
   background: var(--lime-strong);
-  box-shadow: 0 0 0 4px rgba(155, 140, 255, 0.2);
+  box-shadow: 0 0 0 4px rgba(255, 178, 122, 0.2);
 }
 
 .insight--warning .insight__dot {
   background: var(--coral);
-  box-shadow: 0 0 0 4px rgba(255, 122, 156, 0.18);
+  box-shadow: 0 0 0 4px rgba(255, 147, 90, 0.18);
 }
 
 .insight strong {
@@ -1025,7 +1025,7 @@ ul {
 .budget-row__track {
   position: relative;
   height: 10px;
-  background: #171d40;
+  background: #2a2e35;
   border-radius: 999px;
 }
 
@@ -1085,7 +1085,7 @@ ul {
 .segmented button.is-active,
 .segmented button.is-active.segmented--income,
 .segmented button.is-active.segmented--expense {
-  color: #05060f;
+  color: #16181c;
   background: #ffffff;
   box-shadow: 0 6px 14px -8px rgba(255, 255, 255, 0.55);
 }
@@ -1121,7 +1121,7 @@ ul {
 }
 
 .search input::placeholder {
-  color: #6f7898;
+  color: #6b7280;
 }
 
 .tx-items {
@@ -1244,7 +1244,7 @@ ul {
 }
 
 .summary-table tbody tr.is-current {
-  background: rgba(125, 233, 255, 0.07);
+  background: rgba(255, 122, 69, 0.07);
 }
 
 .summary-table tbody tr:last-child th,
@@ -1271,7 +1271,7 @@ ul {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(3, 5, 12, 0.7);
+  background: rgba(18, 20, 23, 0.7);
   backdrop-filter: blur(6px);
   animation: fade-in 0.16s ease;
   overflow-y: auto;
@@ -1343,7 +1343,7 @@ ul {
 
 .field input:focus {
   border-color: var(--forest-soft);
-  box-shadow: 0 0 0 3px rgba(125, 233, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 122, 69, 0.18);
   outline: none;
 }
 
@@ -1406,7 +1406,7 @@ ul {
 
 .category-chip.is-active {
   color: var(--ink);
-  background: color-mix(in srgb, var(--chip-color) 18%, #0b1024);
+  background: color-mix(in srgb, var(--chip-color) 18%, #1e2127);
   border-color: var(--chip-color);
   box-shadow: 0 0 0 1px var(--chip-color) inset;
 }
