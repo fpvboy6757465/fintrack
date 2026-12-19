@@ -148,7 +148,7 @@ describe('FinTrack App', () => {
 
     await user.clear(screen.getByLabelText('Поиск по операциям'))
     await user.click(screen.getByRole('button', { name: /Удалить операцию Покупки/ }))
-    expect(screen.getByText('Журнал пуст.')).toBeInTheDocument()
+    expect(screen.getByText('Журнал пуст.', { selector: 'p' })).toBeInTheDocument()
     await waitFor(() => {
       expect(stored().transactions).toHaveLength(0)
     })

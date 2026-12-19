@@ -98,7 +98,7 @@ test.describe('FinTrack', () => {
     await search.fill('')
 
     await page.getByRole('button', { name: /Удалить операцию Покупки/ }).click()
-    await expect(page.getByText('Журнал пуст.')).toBeVisible()
+    await expect(page.getByText('Журнал пуст.', { exact: true })).toBeVisible()
     await page.reload()
     await expect(page.getByText(/Демо-режим/)).toBeHidden()
   })
