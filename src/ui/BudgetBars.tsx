@@ -48,7 +48,7 @@ export function BudgetBars({ split }: Props) {
             <div className="budget-row__numbers">
               <strong>{formatMoney(row.amount)}</strong>
               <span>
-                {formatPercent(row.share, 1)} · цель {row.target}%
+                {formatPercent(row.share, 1)}, цель {row.target}%
               </span>
             </div>
           </div>

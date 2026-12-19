@@ -7,7 +7,6 @@ export interface Category {
   type: TxType
   group: CategoryGroup
   color: string
-  icon: string
 }
 
 export interface Transaction {

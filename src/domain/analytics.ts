@@ -158,7 +158,7 @@ export function buildInsights(
       {
         id: 'empty',
         title: 'Нет данных за месяц',
-        text: 'Добавьте операции или переключитесь на другой месяц — аналитика появится сразу.',
+        text: 'Добавьте операции или переключитесь на другой месяц: аналитика появится сразу.',
         tone: 'neutral',
       },
     ]
@@ -173,14 +173,14 @@ export function buildInsights(
       insights.push({
         id: 'savings',
         title: 'Норма сбережений',
-        text: `Вы сохраняете ${formatPercent(summary.savingsRate)} дохода — это не ниже цели 20%.`,
+        text: `Вы сохраняете ${formatPercent(summary.savingsRate)} дохода, это не ниже цели 20%.`,
         tone: 'positive',
       })
     } else if (summary.balance >= 0) {
       insights.push({
         id: 'savings',
         title: 'Норма сбережений',
-        text: `Сейчас ${formatPercent(summary.savingsRate)} дохода. Цель — 20%: осталось ${formatMoney(
+        text: `Сейчас ${formatPercent(summary.savingsRate)} дохода. Цель 20%: осталось ${formatMoney(
           Math.max(0, summary.income * 0.2 - summary.balance),
         )}.`,
         tone: 'neutral',
@@ -207,7 +207,7 @@ export function buildInsights(
     insights.push({
       id: 'top-category',
       title: 'Крупнейшая категория',
-      text: `${top.category.name} — ${formatPercent(top.share)} расходов, или ${formatMoney(top.amount)}.`,
+      text: `${top.category.name}: ${formatPercent(top.share)} расходов, или ${formatMoney(top.amount)}.`,
       tone: 'neutral',
     })
   }
@@ -245,7 +245,7 @@ export function buildInsights(
     insights.push({
       id: 'average',
       title: 'Средний чек',
-      text: `${formatMoney(total / expenses.length)} за операцию, крупнейшая — ${formatMoney(largest)}.`,
+      text: `${formatMoney(total / expenses.length)} за операцию, крупнейшая: ${formatMoney(largest)}.`,
       tone: 'neutral',
     })
   }

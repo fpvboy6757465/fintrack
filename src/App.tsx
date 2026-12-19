@@ -152,8 +152,7 @@ export default function App() {
         </div>
 
         <div className={`net-status${online ? '' : ' is-offline'}`} role="status">
-          <span className="net-status__dot" aria-hidden="true" />
-          {online ? 'Онлайн · синхронизация не нужна' : 'Офлайн · приложение работает'}
+          {online ? 'Онлайн, синхронизация не нужна' : 'Офлайн, приложение работает'}
         </div>
       </aside>
 
@@ -183,7 +182,7 @@ export default function App() {
         {!online && (
           <div className="offline-banner" role="alert">
             <IconWifiOff />
-            <span>Соединение потеряно. Вы можете продолжать вносить операции — они сохранятся локально.</span>
+            <span>Соединение потеряно. Вы можете продолжать вносить операции: они сохранятся локально.</span>
           </div>
         )}
 
@@ -193,8 +192,8 @@ export default function App() {
               <IconWallet />
             </span>
             <div className="demo-banner__text">
-              <strong>Журнал пуст · баланс 0 ₽</strong>
-              <span>Добавьте первый доход или расход — или посмотрите, как выглядят графики на демо-данных за 6 месяцев.</span>
+              <strong>Журнал пуст. Баланс 0 ₽</strong>
+              <span>Добавьте первый доход или расход, или посмотрите, как выглядят графики на демо-данных за 6 месяцев.</span>
             </div>
             <div className="demo-banner__actions">
               <button type="button" className="btn btn--small btn--ghost" onClick={loadDemo}>
@@ -211,7 +210,7 @@ export default function App() {
             </span>
             <div className="demo-banner__text">
               <strong>Демо-режим: 6 месяцев учебных операций</strong>
-              <span>Изучите графики, затем очистите данные и внесите свои — всё хранится в браузере.</span>
+              <span>Изучите графики, затем очистите данные и внесите свои: всё хранится в браузере.</span>
             </div>
             <div className="demo-banner__actions">
               <button type="button" className="btn btn--small btn--ghost" onClick={loadDemo}>
@@ -250,7 +249,7 @@ export default function App() {
                     ? 'будущий месяц'
                     : monthly.length === 0
                       ? 'нет операций за месяц'
-                      : `${deltaHint(summary.expenses, previousSummary.expenses, false)} · ${prevLabel}`
+                      : `${deltaHint(summary.expenses, previousSummary.expenses, false)}, ${prevLabel}`
                 }
                 tone="expense"
                 icon={<IconArrowDown />}
@@ -333,13 +332,13 @@ export default function App() {
                 <h2 id="all-operations-title">Все операции</h2>
               </div>
               <span className="panel__meta">
-                {state.transactions.length} шт. · {state.isDemo ? 'демо-данные' : 'ваши данные'}
+                {state.transactions.length} шт., {state.isDemo ? 'демо-данные' : 'ваши данные'}
               </span>
             </header>
             {state.transactions.length === 0 && (
               <div className="empty-inline">
                 <p>Журнал пуст.</p>
-                <span>Добавьте первый доход или расход — аналитика пересчитается автоматически.</span>
+                <span>Добавьте первый доход или расход: аналитика пересчитается автоматически.</span>
               </div>
             )}
             <TransactionList transactions={state.transactions} onDelete={deleteTransaction} />
@@ -358,8 +357,8 @@ export default function App() {
               </header>
               <BudgetBars split={split} />
               <p className="panel__note">
-                Ориентир для планирования: до 50% дохода — обязательные расходы, до 30% — желания,
-                минимум 20% — сбережения. Это ориентир, а не строгий норматив.
+                Ориентир для планирования: до 50% дохода на обязательные расходы, до 30% на желания,
+                минимум 20% на сбережения. Это ориентир, а не строгий норматив.
               </p>
             </section>
 
@@ -422,7 +421,7 @@ export default function App() {
         )}
 
         <footer className="footer">
-          <span>FinTrack · офлайн-first PWA</span>
+          <span>FinTrack, офлайн-first PWA</span>
           <span>Данные не покидают ваш браузер</span>
         </footer>
       </div>

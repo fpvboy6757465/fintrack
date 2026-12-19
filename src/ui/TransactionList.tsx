@@ -78,7 +78,7 @@ export function TransactionList({ transactions, onDelete, compact = false }: Pro
                 <div className="tx-item__main">
                   <strong>{category.name}</strong>
                   <span>
-                    {formatDateShort(transaction.date)} · {transaction.note || 'Без комментария'}
+                    {formatDateShort(transaction.date)}, {transaction.note || 'Без комментария'}
                   </span>
                 </div>
                 <strong

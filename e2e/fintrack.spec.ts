@@ -24,7 +24,7 @@ test.describe('FinTrack', () => {
     await page.goto('/')
     await expect(page).toHaveTitle(/FinTrack/)
     await expect(page.getByRole('heading', { name: 'Финансы под контролем' })).toBeVisible()
-    await expect(page.getByText('Журнал пуст · баланс 0 ₽')).toBeVisible()
+    await expect(page.getByText('Журнал пуст. Баланс 0 ₽')).toBeVisible()
     await expect(page.getByRole('region', { name: 'Итоги месяца' })).toContainText('0 ₽')
     await page.getByRole('button', { name: 'Показать демо' }).click()
     await expect(page.getByText(/Демо-режим/)).toBeVisible()

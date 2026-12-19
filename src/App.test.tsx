@@ -25,7 +25,7 @@ describe('FinTrack App', () => {
     render(<App />)
     expect(screen.getByText('Финансы под контролем')).toBeInTheDocument()
     expect(screen.queryByText(/Демо-режим/)).not.toBeInTheDocument()
-    expect(screen.getByText('Журнал пуст · баланс 0 ₽')).toBeInTheDocument()
+    expect(screen.getByText('Журнал пуст. Баланс 0 ₽')).toBeInTheDocument()
     expect(screen.getByText('Операций пока нет.')).toBeInTheDocument()
     expect(
       within(screen.getByRole('group', { name: 'Выбор месяца' })).getByText('Декабрь 2026'),

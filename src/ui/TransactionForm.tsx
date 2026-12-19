@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import { categoriesFor } from '../domain/categories'
 import { todayIso } from '../domain/format'
 import type { TransactionInput, TxType } from '../domain/types'
+import { CategoryIcon } from './CategoryIcon'
 import { IconClose } from './icons'
 
 interface Props {
@@ -147,7 +148,7 @@ export function TransactionForm({ initialType = 'expense', initialDate, onClose,
                     setErrors((previous) => ({ ...previous, categoryId: undefined }))
                   }}
                 >
-                  <span aria-hidden="true">{category.icon}</span>
+                  <CategoryIcon category={category} size="sm" />
                   {category.name}
                 </button>
               ))}

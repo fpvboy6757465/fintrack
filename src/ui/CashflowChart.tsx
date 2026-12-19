@@ -37,12 +37,12 @@ export function CashflowChart({ points }: Props) {
                 <div
                   className="cashflow__bar cashflow__bar--income"
                   style={{ height: `${Math.max(2, (point.income / max) * 100)}%` }}
-                  title={`${monthLabel(point.month)} · доходы ${formatMoney(point.income)}`}
+                  title={`${monthLabel(point.month)}, доходы ${formatMoney(point.income)}`}
                 />
                 <div
                   className="cashflow__bar cashflow__bar--expense"
                   style={{ height: `${Math.max(2, (point.expenses / max) * 100)}%` }}
-                  title={`${monthLabel(point.month)} · расходы ${formatMoney(point.expenses)}`}
+                  title={`${monthLabel(point.month)}, расходы ${formatMoney(point.expenses)}`}
                 />
               </div>
               <span className="cashflow__label">{point.label}</span>
